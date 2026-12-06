@@ -1,0 +1,34 @@
+services:
+  oracle-xe:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: banking-oracle-xe
+    environment:
+      ORACLE_PASSWORD: oracle
+      APP_USER: bank
+      APP_USER_PASSWORD: bank
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: banking-rest-api
+    environment:
+      SPRING_PROFILES_ACTIVE: oracle
+      ORACLE_URL: jdbc:oracle:thin:@//oracle-xe:1521/XEPDB1
+      ORACLE_USER: bank
+      ORACLE_PASSWORD: bank
+    ports:
+      - "8080:8080"
+    depends_on:
+      oracle-xe:
+        condition: service_healthy
+
+volumes:
+  oracle-data:
