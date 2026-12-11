@@ -1,5 +1,7 @@
 # banking-rest-api
 
+[![CI](https://github.com/Vinayakj1/banking-rest-api/actions/workflows/ci.yml/badge.svg)](https://github.com/Vinayakj1/banking-rest-api/actions/workflows/ci.yml)
+
 A small but production-shaped **core-banking REST API** built with Spring Boot: accounts, atomic money transfers, and an append-only transaction **ledger** — modelled on how real banking systems keep money consistent, not on how tutorials do.
 
 Built with synthetic data only. No proprietary code, no real customer data.
